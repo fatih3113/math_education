@@ -1,0 +1,12 @@
+import { Module } from '@nestjs/common';
+import { GameService } from './game.service';
+import { GameController } from './game.controller';
+import { StatisticsModule } from '../statistics/statistics.module';
+
+@Module({
+  imports: [StatisticsModule],
+  controllers: [GameController],
+  providers: [GameService],
+  exports: [GameService],
+})
+export class GameModule {}
